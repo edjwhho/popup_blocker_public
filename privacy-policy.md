@@ -1,53 +1,96 @@
-# Popup Shield privacy policy
+# Popup Shield Privacy Policy
 
-Effective date: 26 December 2026. Applies to version 0.4.0 and later of the Popup Shield Chrome extension.
+**Effective date: 26 December 2026**
 
-Popup Shield reduces supported script-created popups and unsolicited new tabs, with global and per-website controls. It also applies a small set of local rules for previously observed advert requests and overlays on supported websites.
+Popup Shield helps reduce unwanted script-created popup windows and unsolicited new tabs. It provides global and per-website protection controls, local intervention counts and limited advert handling on supported websites.
 
-Chrome Web Store requires a privacy policy because this extension handles user data on your device (website origins, navigation targets and related local settings), even though that data is not sent to the developer.
+**Privacy contact:** maths.pebble@outlook.com
 
-Hosted page: use the GitHub Pages URL for this repository after Pages is enabled (see README).
+## Information processed on your device
 
-## What information is handled
+Popup Shield processes the following information locally to provide its protection features:
 
-Popup Shield processes website origins, navigation targets and genuine link clicks on your device to decide whether protection is enabled and whether a new tab matches an intentional link. On two supported websites, it inspects text and layout inside readable blank/srcdoc advert frames to identify a specific overlay. Frame contents are not retained or transmitted. This access does not mean every popup, advertisement or unsafe website can be identified.
+- Website origins and navigation destinations, to apply website-specific settings and identify unsolicited tabs.
+- Genuine link-click events and link destinations, to distinguish intentional new tabs from unwanted openings.
+- Popup intervention events, to display page and overall counts.
+- Text and layout inside readable blank or `srcdoc` frames on supported websites, to identify a specific advert overlay.
 
-## Information stored on your device
+Website content inspected for overlay detection is not retained or transmitted.
 
-- Local extension storage: global protection setting, website exceptions identified by origin (scheme, hostname and port), and an overall popup/tab intervention count.
-- Session extension storage: tab/document identifiers, page counts, bounded event bookkeeping and a short-lived digest of a clicked link destination. A digest is used instead of storing the full destination URL. Intent expires after 1.5 seconds, or 10 seconds for a context-menu gesture, and is cleared when used, on navigation or when its source tab closes.
-- Upgrades from versions 0.3.2–0.3.5 may retain historical advert-request counts and timestamps. These records contain no request URLs, are no longer updated or included in displayed totals, and are cleared by a confirmed statistics reset.
+Popup Shield does not maintain a browsing-history log or retain raw link destinations, page paths, query strings, page titles, passwords, payment details or form input.
 
-The extension does not retain a browsing-history log, raw link URLs, page paths, query strings, page titles, frame text, passwords, payment information or form input. The digest is not presented as anonymous data; it is temporary local bookkeeping.
+## Information stored locally
 
-## How the information is used
+Popup Shield uses Chrome’s local extension storage for:
 
-Data is used only to provide Popup Shield's disclosed popup-protection features: applying or pausing protection, allowing a matching tab after a genuine link click, counting local interventions, and applying the bundled advert request/overlay rules on supported protected websites.
+- The global protection setting.
+- Per-website exceptions, identified by website origin.
+- The overall popup/tab intervention count.
 
-It is not used for advertising, analytics, personalisation, lending, sale or any purpose unrelated to those features. This use is intended to comply with the Chrome Web Store User Data Policy, including Limited Use requirements.
+Temporary session storage contains tab and document identifiers, page counts, event bookkeeping and a hash of a clicked-link destination.
+
+The destination hash supports one matching intentional tab opening. The exception remains valid for up to 1.5 seconds after a normal link click, or 10 seconds after a context-menu gesture. Associated records are cleared when used, when the source tab navigates or closes, or when the extension’s browser session ends.
+
+The hash is temporary local bookkeeping and is not treated as anonymous information.
+
+Upgrades from older versions may retain historical advert-request counts and timestamps. These contain no request URLs, are no longer updated or displayed, and are removed when the user confirms a statistics reset.
+
+## How information is used
+
+Information is used only to:
+
+- Apply popup protection and website exceptions.
+- Recognise intentional link openings.
+- Identify supported unwanted advert behaviour.
+- Display local intervention counts.
+- Maintain reliable operation and prevent duplicate counting.
+
+Information is not used for advertising, profiling, creditworthiness, lending or unrelated purposes.
 
 ## Transmission and sharing
 
-Popup Shield has no server, analytics, advertising SDK, remote filter downloads, account system or telemetry endpoint. The extension does not transmit the information it processes to the developer or third parties, and does not sell user data. It does not use Chrome Sync to store settings or counts.
+The installed extension does not transmit the browsing information, website content, settings or counts it processes to the publisher or third parties.
 
-Browser and account services operated by Google are separate from this extension. Because there is no developer transmission of extension data, there is no developer-operated network encryption of that data. Local storage is Chrome's extension storage on your device.
+Popup Shield has no analytics service, telemetry endpoint, advertising SDK, extension account system or remote filter-list downloads. Settings and counts are not synchronised through Chrome Sync.
+
+The publisher does not sell extension user data.
+
+Services operated independently by Chrome, Google or websites you visit are governed by their respective privacy policies.
 
 ## Permissions
 
-- Website access on HTTP and HTTPS pages: apply protection automatically and read the origin needed for website-specific controls. Chrome restricts some pages.
-- `scripting`: install the bundled page guard and isolated-world bridge/link listeners.
-- `webNavigation`: identify a new tab's source and destination so unexpected tabs can be closed while recorded intentional links can be allowed.
-- `declarativeNetRequestWithHostAccess`: block the bundled, narrowly targeted advert requests on supported protected websites without uploading network activity.
-- `storage`: retain local settings and counters and temporary session bookkeeping.
+Popup Shield uses:
+
+- **Website access:** to apply protection across supported HTTP and HTTPS websites and provide per-website controls.
+- **scripting:** to install bundled popup-protection, link-recognition and targeted-overlay scripts.
+- **webNavigation:** to identify new tabs, their source frames and navigation destinations.
+- **declarativeNetRequestWithHostAccess:** to block specific advert-loader requests on supported protected websites.
+- **storage:** to retain local preferences, counts and temporary session records.
+
+All executable extension code is included in the installed package.
 
 ## Your controls and retention
 
-Use the global switch to pause protection or the website switch to make an exception. Existing settings and counts remain until changed or cleared. Confirming Reset statistics clears page/overall counts and historical request-count records while preserving settings and replay protection. Session records are cleared when Chrome's extension session ends. Removing the extension removes its extension-managed storage; separately created backups or browser-profile copies remain under your control. Refresh open pages after disabling or removing the extension to discard injected code.
+You can pause protection globally or disable it for individual websites.
 
-## Support and policy changes
+Confirming **Reset statistics** clears page and overall counts and any retained historical request-count records. It preserves protection preferences and bookkeeping needed to prevent duplicate counting.
 
-Public support and privacy contact: **maths.pebble@outlook.com**.
+Preferences and overall counts remain until changed, reset where applicable, or removed with the extension. Session records are cleared when Chrome’s extension session ends.
 
-If you email support, your message, email address and any information you choose to include will be handled through the publisher's email service to respond to your request. Do not send passwords, private browsing details or other unnecessary personal information. Support correspondence is separate from extension processing.
+Uninstalling Popup Shield removes its extension-managed storage. Separately created browser-profile copies or backups remain under your control. Reload open webpages after disabling or uninstalling the extension to discard previously injected scripts.
 
-Changes to this policy will be published at the same policy location with an updated effective date. Material changes to extension data handling will be disclosed before they take effect.
+## Support correspondence
+
+If you email the privacy or support contact, your email address, message and any information you choose to include are processed through the publisher’s email service to respond to your request.
+
+Please do not send passwords, authentication tokens or unnecessary personal or browsing information.
+
+## Limited Use
+
+Popup Shield’s use of information complies with the Chrome Web Store User Data Policy, including its Limited Use requirements. Information is used only for the disclosed popup-protection functionality and related operation.
+
+## Changes and contact
+
+Changes to this policy will be published on this page with an updated effective date. Material changes to data handling will be disclosed before they take effect.
+
+For privacy questions, contact **maths.pebble@outlook.com**.
